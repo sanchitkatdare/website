@@ -13,3 +13,6 @@ PLANNING.md
 plans/
 wrangler.jsonc
 wrangler.toml
+.github/
+.githooks/
+scripts/
