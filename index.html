@@ -12,23 +12,33 @@
 </head>
 <body>
   <div class="container">
-    <nav>
-      <ul>
-        <li><a href="/" aria-current="page">home</a></li>
-        <li><a href="/resume">resume</a></li>
-        <li><a href="/projects">projects</a></li>
-        <li><a href="/lab">lab</a></li>
-      </ul>
-    </nav>
-
     <main>
       <h1>Sanchit Katdare</h1>
-      <p>Builder of things. More soon.</p>
+      <p>Builder<span class="flip-suffix">&nbsp;of <span class="flip" data-words="software,products,experiences,Legos&reg;,relationships,memories"><span>software</span></span></span>.</p>
+
+      <!-- Remove `hidden` from a section and the nav once it has content. -->
+      <nav hidden>
+        <ul>
+          <li><a href="#resume">resume</a></li>
+          <li><a href="#projects">projects</a></li>
+        </ul>
+      </nav>
+
+      <section id="resume" hidden>
+        <h2>Resume</h2>
+        <p>Coming soon.</p>
+      </section>
+
+      <section id="projects" hidden>
+        <h2>Projects</h2>
+        <p>Coming soon.</p>
+      </section>
     </main>
+
+    <script src="/js/flip.js" defer></script>
 
     <footer>
       <span>&copy; 2026 Sanchit Katdare</span>
-      <a href="/dev" class="mode-link">dev mode &rarr;</a>
     </footer>
   </div>
 </body>

@@ -1,0 +1,5 @@
+/resume     /#resume    301
+/projects   /#projects  301
+/lab        /           301
+/dev        /           301
+/dev/*      /           301
