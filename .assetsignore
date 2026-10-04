@@ -1,0 +1,15 @@
+# Files Cloudflare must not upload as public assets (gitignore syntax).
+# The asset directory is the repo root, so without this .git/ is served publicly.
+.git
+.gitignore
+.assetsignore
+.wrangler
+.DS_Store
+.vscode
+.idea
+README.md
+CLAUDE.md
+PLANNING.md
+plans/
+wrangler.jsonc
+wrangler.toml
