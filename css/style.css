@@ -1,4 +1,15 @@
 /* =========================================================
+   Font - Outfit, self-hosted (fonts/OFL.txt)
+   ========================================================= */
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/outfit-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================================
    CSS custom properties - one dark theme
    ========================================================= */
 :root {
@@ -10,7 +21,7 @@
   --accent:     #e4b572;
   --accent-fg:  #36322d;
 
-  --font-sans:  system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-sans:  "Outfit", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono:  "Menlo", "Consolas", "Liberation Mono", monospace;
 
   --space-xs:   0.25rem;
@@ -176,9 +187,10 @@ main [id] {
    Typography
    ========================================================= */
 h1 {
-  font-size: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
   margin-bottom: var(--space-sm);
 }
 
