@@ -4,8 +4,6 @@
   const suffix = document.querySelector('.flip-suffix');
   const inner = el.querySelector('span');
   const words = el.dataset.words.split(',');
-  const cycles = 1;
-  const total = words.length * cycles;
   const flipMs = 400;
   const holdMs = 800;
   const settleMs = 1200;
@@ -23,7 +21,7 @@
       i++;
       inner.textContent = words[i % words.length];
       el.classList.remove('flipping');
-      if (i < total) {
+      if (i < words.length) {
         setTimeout(tick, holdMs);
       } else if (suffix) {
         setTimeout(() => {

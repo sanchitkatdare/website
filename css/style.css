@@ -14,12 +14,10 @@
    ========================================================= */
 :root {
   --bg:         #36322d;
-  --bg-subtle:  #403d37;
   --fg:         #f5f2ec;
   --fg-muted:   #cdc7bd;
   --border:     #514c44;
   --accent:     #e4b572;
-  --accent-fg:  #36322d;
 
   --font-sans:  "Outfit", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono:  "Menlo", "Consolas", "Liberation Mono", monospace;
@@ -28,7 +26,6 @@
   --space-sm:   0.5rem;
   --space-md:   1rem;
   --space-lg:   2rem;
-  --space-xl:   4rem;
 
   --line-height: 1.65;
   --max-width:   680px;
@@ -60,8 +57,12 @@
   padding: 0;
 }
 
+/* Every list on the page is unstyled. */
+ul, ol {
+  list-style: none;
+}
+
 html {
-  font-size: 16px;
   scroll-behavior: smooth;
 }
 
@@ -84,7 +85,7 @@ body {
 }
 
 /* =========================================================
-   Sun - a faint outline that crosses the top-right corner
+   Sun - a large translucent stencil, fixed in the top-right corner
    ========================================================= */
 .sun {
   --sun-size: clamp(380px, 72vw, 900px);
@@ -154,7 +155,6 @@ body {
 .site-header ul {
   display: flex;
   gap: var(--space-md);
-  list-style: none;
   white-space: nowrap;
 }
 
@@ -194,13 +194,6 @@ h1 {
   margin-bottom: var(--space-sm);
 }
 
-h2 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-top: var(--space-lg);
-  margin-bottom: var(--space-sm);
-}
-
 p {
   color: var(--fg-muted);
   margin-bottom: var(--space-md);
@@ -212,14 +205,6 @@ a {
 
 a:hover {
   text-decoration: none;
-}
-
-code {
-  font-family: var(--font-mono);
-  font-size: 0.875em;
-  background-color: var(--bg-subtle);
-  padding: 0.1em 0.3em;
-  border-radius: 3px;
 }
 
 /* =========================================================
@@ -242,13 +227,13 @@ main > * + section {
   margin-bottom: 0;
 }
 
-section h2 {
+h2 {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  margin-top: 0;
   margin-bottom: var(--space-lg);
   font-size: 1.35rem;
+  font-weight: 600;
 }
 
 .motif {
@@ -275,7 +260,6 @@ h3 {
 }
 
 .plain {
-  list-style: none;
   color: var(--fg-muted);
 }
 
@@ -285,7 +269,6 @@ h3 {
 
 /* Work timeline */
 .timeline {
-  list-style: none;
   border-left: 1px solid var(--border);
   margin-left: 0.3rem;
 }
@@ -316,7 +299,6 @@ h3 {
 
 /* Projects */
 .projects {
-  list-style: none;
   color: var(--fg-muted);
 }
 
@@ -338,7 +320,7 @@ h3 {
 }
 
 /* Section subtitle, directly under an h2 */
-section h2:has(+ .section-sub) {
+h2:has(+ .section-sub) {
   margin-bottom: var(--space-xs);
 }
 
@@ -348,7 +330,6 @@ section h2:has(+ .section-sub) {
 
 /* Interests */
 .cards {
-  list-style: none;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: var(--space-lg);
@@ -373,7 +354,6 @@ section h2:has(+ .section-sub) {
 
 /* Mottos */
 .mottos {
-  list-style: none;
   font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -438,7 +418,6 @@ section h2:has(+ .section-sub) {
 }
 
 .boxes {
-  list-style: none;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -459,67 +438,6 @@ section h2:has(+ .section-sub) {
 .boxes a:hover {
   color: var(--accent);
   border-color: var(--accent);
-}
-
-/* Journey */
-.route {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-sm);
-}
-
-.route li + li::before {
-  content: "";
-  display: inline-block;
-  width: 1.25rem;
-  margin-right: var(--space-sm);
-  vertical-align: middle;
-  border-top: 1px dashed var(--accent);
-}
-
-.route .void,
-.route .unknown {
-  color: var(--fg-muted);
-  font-style: italic;
-}
-
-/* =========================================================
-   details / summary (expandable UI primitive)
-   ========================================================= */
-details {
-  border-top: 1px solid var(--border);
-  padding: var(--space-md) 0;
-}
-
-details:last-of-type {
-  border-bottom: 1px solid var(--border);
-}
-
-summary {
-  cursor: pointer;
-  font-weight: 600;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  user-select: none;
-}
-
-summary::after {
-  content: "+";
-  font-size: 1.25rem;
-  font-weight: 300;
-  color: var(--fg-muted);
-}
-
-details[open] summary::after {
-  content: "-";
-}
-
-details > *:not(summary) {
-  margin-top: var(--space-md);
 }
 
 /* =========================================================
@@ -586,8 +504,4 @@ footer {
   padding-top: var(--space-md);
   font-size: 0.8rem;
   color: var(--fg-muted);
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
 }
