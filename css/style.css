@@ -24,15 +24,18 @@
 }
 
 /* =========================================================
-   Section tints - light mode
+   Section tints - one day, dawn to night
    Each section sets its own accent. js/theme.js copies the
-   section in view onto <html>, which also tints the page.
+   section in view onto <html>, which tints the page and moves
+   the sun (--sun-x, --sun-y, --sun-o).
    ========================================================= */
-[data-tint="work"]   { --bg: #f3f5f8; --border: #d5dbe3; --accent: #2f5d8a; }
-[data-tint="earth"]  { --bg: #f7f1ec; --border: #e3d6cc; --accent: #b4441c; }
-[data-tint="growth"] { --bg: #eff5ef; --border: #d2e0d3; --accent: #2e7d4f; }
-[data-tint="sun"]    { --bg: #fbf5e6; --border: #eadfc0; --accent: #8a5a00; }
-[data-tint="dusk"]   { --bg: #f2f1f6; --border: #dad7e6; --accent: #5b4a9e; }
+[data-tint="dawn"]      { --bg: #fbf1ee; --border: #ecd8d3; --accent: #a3405a; --sun-x: -14vw;  --sun-y: 45vh;  --sun-o: 0.35; }
+[data-tint="morning"]   { --bg: #eef4fa; --border: #d3dfeb; --accent: #2a6496; --sun-x: -10vw;  --sun-y: 22vh;  --sun-o: 0.35; }
+[data-tint="midday"]    { --bg: #fcfaf1; --border: #e7e2cc; --accent: #a85400; --sun-x: -7vw;   --sun-y: 0vh;   --sun-o: 0.4; }
+[data-tint="afternoon"] { --bg: #f8f3e4; --border: #e6dbbd; --accent: #8f5a00; --sun-x: -4.5vw; --sun-y: 10vh;  --sun-o: 0.4; }
+[data-tint="evening"]   { --bg: #f9eadb; --border: #ead2b8; --accent: #9c4410; --sun-x: -2.5vw; --sun-y: 25vh;  --sun-o: 0.45; }
+[data-tint="golden"]    { --bg: #f9e2c4; --border: #e8c89c; --accent: #8a3600; --sun-x: -0.5vw; --sun-y: 42vh;  --sun-o: 0.5; }
+[data-tint="night"]     { --bg: #e6e9f2; --border: #cdd2e2; --accent: #3b4788; --sun-x: 0vw;    --sun-y: 70vh;  --sun-o: 0; }
 
 /* =========================================================
    Dark mode overrides
@@ -48,11 +51,13 @@
     --accent-fg: #111111;
   }
 
-  [data-tint="work"]   { --bg: #10141a; --border: #253040; --accent: #7aa7d6; }
-  [data-tint="earth"]  { --bg: #171110; --border: #3a2a24; --accent: #f07a4a; }
-  [data-tint="growth"] { --bg: #0f1511; --border: #233629; --accent: #6cc58f; }
-  [data-tint="sun"]    { --bg: #17140c; --border: #3a321c; --accent: #e8b44a; }
-  [data-tint="dusk"]   { --bg: #121119; --border: #2d2a40; --accent: #a796f0; }
+  [data-tint="dawn"]      { --bg: #1a1318; --border: #3a2a33; --accent: #e48da3; }
+  [data-tint="morning"]   { --bg: #0e1620; --border: #22334a; --accent: #7fb2e0; }
+  [data-tint="midday"]    { --bg: #16150e; --border: #35321f; --accent: #f2a64e; }
+  [data-tint="afternoon"] { --bg: #18140b; --border: #3a3119; --accent: #e8b44a; }
+  [data-tint="evening"]   { --bg: #1b120c; --border: #3d2a1c; --accent: #f08c50; }
+  [data-tint="golden"]    { --bg: #1e1208; --border: #43291a; --accent: #f5a441; }
+  [data-tint="night"]     { --bg: #0a0c16; --border: #232845; --accent: #9ba7f2; }
 }
 
 /* =========================================================
@@ -85,6 +90,28 @@ body {
 .container {
   max-width: var(--max-width);
   margin-inline: auto;
+}
+
+/* =========================================================
+   Sun - a faint outline that crosses the top-right corner
+   ========================================================= */
+.sun {
+  position: fixed;
+  top: 4.5rem;
+  right: 2vw;
+  z-index: -1;
+  width: clamp(90px, 14vw, 180px);
+  height: clamp(90px, 14vw, 180px);
+  color: var(--accent);
+  opacity: var(--sun-o, 0.35);
+  transform: translate(var(--sun-x, -14vw), var(--sun-y, 45vh));
+  pointer-events: none;
+  transition: transform 1.2s ease, opacity 1.2s ease, color 0.8s ease;
+}
+
+.sun svg {
+  width: 100%;
+  height: 100%;
 }
 
 /* =========================================================
@@ -540,6 +567,7 @@ details > *:not(summary) {
     animation: none;
   }
 
+  .sun,
   .site-header,
   body,
   .flip > span,

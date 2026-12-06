@@ -1,22 +1,26 @@
 (function () {
   const root = document.documentElement;
-  const sections = document.querySelectorAll('main [data-tint]');
+  const sections = Array.from(document.querySelectorAll('main [data-tint]'));
+  if (!sections.length) return;
+  let queued = false;
 
-  // A section counts as "in view" when it crosses the middle line of the screen.
-  const observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) root.dataset.tint = entry.target.dataset.tint;
+  // The section in view is the last one whose top has passed the middle of the screen.
+  // At the very top and bottom of the page, the first and last sections win.
+  function update() {
+    queued = false;
+    const middle = innerHeight / 2;
+    let current = sections[0];
+    sections.forEach(function (section) {
+      if (section.getBoundingClientRect().top <= middle) current = section;
     });
-  }, { rootMargin: '-50% 0px -50% 0px' });
-
-  sections.forEach(function (section) { observer.observe(section); });
-
-  // The last section may never reach mid-screen, so the footer coming into view selects it.
-  const last = sections[sections.length - 1];
-  const footer = document.querySelector('footer');
-  if (last && footer) {
-    new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) root.dataset.tint = last.dataset.tint;
-    }).observe(footer);
+    if (scrollY < 10) current = sections[0];
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 10) current = sections[sections.length - 1];
+    root.dataset.tint = current.dataset.tint;
   }
+
+  addEventListener('scroll', function () {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  addEventListener('resize', update);
+  update();
 })();
