@@ -206,8 +206,12 @@ section,
   padding-block: 2.5rem;
 }
 
-section + section {
+main > * + section {
   border-top: 1px solid var(--border);
+}
+
+.intro > :last-child {
+  margin-bottom: 0;
 }
 
 section h2 {
@@ -339,34 +343,34 @@ section h2:has(+ .section-sub) {
   font-size: 0.95rem;
 }
 
-/* Principles */
-.principles {
+/* Mottos */
+.mottos {
   list-style: none;
   font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
-.principles li + li {
+.mottos li + li {
   margin-top: var(--space-sm);
 }
 
-.principles li:first-child {
+.mottos li:first-child {
   color: var(--accent);
 }
 
-/* js/principles.js shows one at a time. Without it, the full list shows. */
-.principles.one {
+/* js/mottos.js shows one at a time. Without it, the full list shows. */
+.mottos.one {
   font-size: 1.75rem;
   min-height: 5rem;
 }
 
-.principles.one li {
+.mottos.one li {
   color: var(--accent);
   animation: rise 0.5s ease;
 }
 
-.principles.one li + li {
+.mottos.one li + li {
   margin-top: 0;
 }
 
@@ -375,7 +379,7 @@ section h2:has(+ .section-sub) {
   to   { opacity: 1; transform: none; }
 }
 
-.next-principle {
+.next-motto {
   margin-top: var(--space-md);
   padding: var(--space-xs) var(--space-md);
   font: inherit;
@@ -387,11 +391,11 @@ section h2:has(+ .section-sub) {
   cursor: pointer;
 }
 
-.next-principle:hover {
+.next-motto:hover {
   border-color: var(--accent);
 }
 
-.next-principle .count {
+.next-motto .count {
   font-family: var(--font-mono);
   font-size: 0.8rem;
 }
@@ -532,7 +536,7 @@ details > *:not(summary) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .principles.one li {
+  .mottos.one li {
     animation: none;
   }
 

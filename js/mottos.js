@@ -1,6 +1,6 @@
 (function () {
-  const list = document.querySelector('.principles');
-  const button = document.querySelector('.next-principle');
+  const list = document.querySelector('.mottos');
+  const button = document.querySelector('.next-motto');
   if (!list || !button) return;
   const items = list.querySelectorAll('li');
   const count = button.querySelector('.count');
