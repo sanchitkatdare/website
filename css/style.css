@@ -24,6 +24,17 @@
 }
 
 /* =========================================================
+   Section tints - light mode
+   Each section sets its own accent. js/theme.js copies the
+   section in view onto <html>, which also tints the page.
+   ========================================================= */
+[data-tint="work"]   { --bg: #f3f5f8; --border: #d5dbe3; --accent: #2f5d8a; }
+[data-tint="earth"]  { --bg: #f7f1ec; --border: #e3d6cc; --accent: #b4441c; }
+[data-tint="growth"] { --bg: #eff5ef; --border: #d2e0d3; --accent: #2e7d4f; }
+[data-tint="sun"]    { --bg: #fbf5e6; --border: #eadfc0; --accent: #8a5a00; }
+[data-tint="dusk"]   { --bg: #f2f1f6; --border: #dad7e6; --accent: #5b4a9e; }
+
+/* =========================================================
    Dark mode overrides
    ========================================================= */
 @media (prefers-color-scheme: dark) {
@@ -36,6 +47,12 @@
     --accent:    #5b9cf6;
     --accent-fg: #111111;
   }
+
+  [data-tint="work"]   { --bg: #10141a; --border: #253040; --accent: #7aa7d6; }
+  [data-tint="earth"]  { --bg: #171110; --border: #3a2a24; --accent: #f07a4a; }
+  [data-tint="growth"] { --bg: #0f1511; --border: #233629; --accent: #6cc58f; }
+  [data-tint="sun"]    { --bg: #17140c; --border: #3a321c; --accent: #e8b44a; }
+  [data-tint="dusk"]   { --bg: #121119; --border: #2d2a40; --accent: #a796f0; }
 }
 
 /* =========================================================
@@ -58,7 +75,8 @@ body {
   font-family: var(--font-sans);
   line-height: var(--line-height);
   min-height: 100dvh;
-  padding: var(--space-lg) var(--space-md);
+  padding: 0 var(--space-md) var(--space-lg);
+  transition: background-color 0.8s ease;
 }
 
 /* =========================================================
@@ -70,27 +88,72 @@ body {
 }
 
 /* =========================================================
-   Navigation
+   Sticky header
    ========================================================= */
-nav {
-  margin-bottom: var(--space-xl);
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-inline: calc(-1 * var(--space-md));
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.8s ease;
 }
 
-nav ul {
+.site-header .container {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm) var(--space-md);
-  list-style: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
 }
 
-nav a {
+.logo {
+  flex: none;
+  display: block;
+  line-height: 0;
+}
+
+.logo img {
+  width: 2rem;
+  height: 2rem;
+}
+
+.site-header nav {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.site-header ul {
+  display: flex;
+  gap: var(--space-md);
+  list-style: none;
+  white-space: nowrap;
+}
+
+.site-header nav a {
   color: var(--fg-muted);
   text-decoration: none;
   font-size: 0.9rem;
 }
 
-nav a:hover {
+.site-header nav a:hover {
   color: var(--fg);
+}
+
+@media (max-width: 480px) {
+  .site-header ul {
+    gap: 0.5rem;
+  }
+
+  .site-header nav a {
+    font-size: 0.78rem;
+  }
+}
+
+/* Keeps section headings clear of the sticky header after a jump. */
+main [id] {
+  scroll-margin-top: 3.5rem;
 }
 
 /* =========================================================
@@ -135,11 +198,259 @@ code {
    Main / sections
    ========================================================= */
 main {
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-lg);
 }
 
-section {
+section,
+.intro {
+  padding-block: 2.5rem;
+}
+
+section + section {
+  border-top: 1px solid var(--border);
+}
+
+section h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: 0;
   margin-bottom: var(--space-lg);
+  font-size: 1.35rem;
+}
+
+.motif {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.subhead {
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-sm);
+}
+
+.when {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+}
+
+.plain {
+  list-style: none;
+  color: var(--fg-muted);
+}
+
+.plain li + li {
+  margin-top: var(--space-sm);
+}
+
+/* Work timeline */
+.timeline {
+  list-style: none;
+  border-left: 1px solid var(--border);
+  margin-left: 0.3rem;
+}
+
+.timeline li {
+  position: relative;
+  padding-left: var(--space-lg);
+}
+
+.timeline li + li {
+  margin-top: var(--space-lg);
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -0.35rem;
+  top: 0.45rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+.timeline p {
+  margin-bottom: 0;
+}
+
+/* Projects */
+.projects {
+  list-style: none;
+  color: var(--fg-muted);
+}
+
+.projects li + li {
+  margin-top: var(--space-md);
+}
+
+.projects a,
+.projects .name {
+  font-weight: 600;
+}
+
+.projects a {
+  text-decoration: none;
+}
+
+.projects .name {
+  color: var(--fg);
+}
+
+/* Section subtitle, directly under an h2 */
+section h2:has(+ .section-sub) {
+  margin-bottom: var(--space-xs);
+}
+
+.section-sub {
+  margin-bottom: var(--space-lg);
+}
+
+/* Interests */
+.cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-lg);
+}
+
+.cards .glyph {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: var(--space-sm);
+  color: var(--accent);
+}
+
+.cards h3 {
+  margin-bottom: var(--space-xs);
+}
+
+.cards p {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+/* Principles */
+.principles {
+  list-style: none;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.principles li + li {
+  margin-top: var(--space-sm);
+}
+
+.principles li:first-child {
+  color: var(--accent);
+}
+
+/* js/principles.js shows one at a time. Without it, the full list shows. */
+.principles.one {
+  font-size: 1.75rem;
+  min-height: 5rem;
+}
+
+.principles.one li {
+  color: var(--accent);
+  animation: rise 0.5s ease;
+}
+
+.principles.one li + li {
+  margin-top: 0;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+.next-principle {
+  margin-top: var(--space-md);
+  padding: var(--space-xs) var(--space-md);
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--fg);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.next-principle:hover {
+  border-color: var(--accent);
+}
+
+.next-principle .count {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+/* Contact */
+#contact {
+  text-align: center;
+}
+
+#contact h2 {
+  justify-content: center;
+}
+
+.boxes {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.boxes a {
+  display: block;
+  padding: var(--space-sm) var(--space-md);
+  font-weight: 600;
+  color: var(--fg);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.boxes a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Journey */
+.route {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.route li + li::before {
+  content: "";
+  display: inline-block;
+  width: 1.25rem;
+  margin-right: var(--space-sm);
+  vertical-align: middle;
+  border-top: 1px dashed var(--accent);
+}
+
+.route .void,
+.route .unknown {
+  color: var(--fg-muted);
+  font-style: italic;
 }
 
 /* =========================================================
@@ -221,6 +532,12 @@ details > *:not(summary) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .principles.one li {
+    animation: none;
+  }
+
+  .site-header,
+  body,
   .flip > span,
   .flip-suffix {
     transition: none;

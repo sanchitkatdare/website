@@ -9,6 +9,7 @@
   const flipMs = 400;
   const holdMs = 800;
   const settleMs = 1200;
+  const restartMs = 30000;
   let i = 0;
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -25,9 +26,20 @@
       if (i < total) {
         setTimeout(tick, holdMs);
       } else if (suffix) {
-        setTimeout(() => suffix.classList.add('dropping'), settleMs);
+        setTimeout(() => {
+          suffix.classList.add('dropping');
+          setTimeout(restart, restartMs);
+        }, settleMs);
       }
     }, flipMs);
+  }
+
+  // Brings the suffix back and runs the words again.
+  function restart() {
+    i = 0;
+    inner.textContent = words[0];
+    suffix.classList.remove('dropping');
+    setTimeout(tick, 700 + holdMs);
   }
   setTimeout(tick, holdMs);
 })();

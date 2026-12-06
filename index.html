@@ -3,42 +3,158 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sanchit Katdare - builder of things.">
+  <meta name="description" content="Sanchit Katdare - software engineer across the stack, in healthcare and sales so far.">
   <meta property="og:title" content="Sanchit Katdare">
-  <meta property="og:description" content="Builder of things.">
+  <meta property="og:description" content="Software engineer across the stack, in healthcare and sales so far.">
   <meta property="og:type" content="website">
   <title>Sanchit Katdare</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <div class="container">
-    <main>
-      <h1>Sanchit Katdare</h1>
-      <p>Builder<span class="flip-suffix">&nbsp;of <span class="flip" data-words="software,products,experiences,Legos&reg;,relationships,memories"><span>software</span></span></span>.</p>
-
-      <!-- Remove `hidden` from a section and the nav once it has content. -->
-      <nav hidden>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="#about"><img src="/assets/sk.png" alt="Sanchit Katdare" width="32" height="32"></a>
+      <nav aria-label="Sections">
         <ul>
-          <li><a href="#resume">resume</a></li>
-          <li><a href="#projects">projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#interests">Interests</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#principles">Mottos</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+    </div>
+  </header>
 
-      <section id="resume" hidden>
-        <h2>Resume</h2>
-        <p>Coming soon.</p>
+  <div class="container">
+    <main>
+      <header id="about" class="intro" data-tint="base">
+        <h1>Sanchit Katdare</h1>
+        <p class="tagline">Builder<span class="flip-suffix">&nbsp;of <span class="flip" data-words="software,products,experiences,Legos&reg;,relationships,memories"><span>software</span></span></span>.</p>
+        <p>I am a software engineer who has worked end-to-end across the stack collaborating with startup teams as well as at enterprise companies, always looking for solutions that enable and empower users. In healthcare and sales domains so far.</p>
+      </header>
+
+      <section id="work" data-tint="work">
+        <h2>
+          <svg class="motif" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="6" cy="6" r="2" fill="currentColor"/><circle cx="6" cy="12" r="2" fill="currentColor"/><circle cx="6" cy="18" r="2" fill="currentColor"/><path d="M11 6h9M11 12h7M11 18h8" stroke="currentColor" stroke-width="1.5"/></svg>
+          Work
+        </h2>
+        <ol class="timeline">
+          <li>
+            <h3>Senior Software Engineer</h3>
+            <p class="org">Groove + Clari</p>
+            <p class="when">2019 - 2026</p>
+          </li>
+          <li>
+            <h3>Associate Senior Software Engineer</h3>
+            <p class="org">Cerner (now Oracle Health)</p>
+            <p class="when">2015 - 2019</p>
+          </li>
+          <li>
+            <h3>Fullstack developer</h3>
+            <p class="org">Omnition Analytics</p>
+            <p class="when">2014 - 2015</p>
+          </li>
+          <li>
+            <h3>Intern</h3>
+            <p class="org">Startup Fusion</p>
+            <p class="when">2013</p>
+          </li>
+        </ol>
+
+        <h3 class="subhead">Education</h3>
+        <ul class="plain">
+          <li>Masters, Computer Engineering, University of Florida, <span class="when">2014</span></li>
+          <li>Bachelors, Computer Engineering, University of Pune, <span class="when">2012</span></li>
+        </ul>
       </section>
 
-      <section id="projects" hidden>
-        <h2>Projects</h2>
-        <p>Coming soon.</p>
+      <section id="interests" data-tint="earth">
+        <h2>
+          <svg class="motif" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-10h6l6 10z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/><path d="M10 6c1-2 3-2 4 0M12 3v2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+          Interests
+        </h2>
+        <p class="section-sub">When not building software</p>
+        <ul class="cards">
+          <li>
+            <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a1.5 1.5 0 1 1 1.5 1.5A3 3 0 0 1 10.5 10.5 4.5 4.5 0 0 1 15 6a6 6 0 0 1 6 6 7.5 7.5 0 0 1-7.5 7.5A9 9 0 0 1 4.5 10.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+            <h3>Origins</h3>
+            <p>I tend to obsess about origins - whether it is word origins, languages &amp; cultures (through myths, history, and geography), life origins &amp; species evolution, earth origins (volcanoes ftw!), or Assassin's Creed Origins.</p>
+          </li>
+          <li>
+            <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5" fill="none"/><ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-20 12 12)" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+            <h3>Science Fiction</h3>
+            <p>My portal to imagination &amp; endless possibilities. From Shelley to NK Jemisin. From Kubrick to Villeneuve.</p>
+          </li>
+          <li>
+            <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M5.5 6.5c3 2 3 9 0 11M18.5 6.5c-3 2-3 9 0 11" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+            <h3>Sports</h3>
+            <p>I enjoy playing sports - Table tennis, racquetball, tennis, badminton. And especially cricket; would join your annual fantasy league.</p>
+          </li>
+          <li>
+            <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-9 4 5 3-4 5 8z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="17" cy="6" r="2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+            <h3>Misc</h3>
+            <p>I also enjoy cooking, chess, board games, and the great outdoors.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="projects" data-tint="growth">
+        <h2>
+          <svg class="motif" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M12 14c-4 0-6-2-6-6 4 0 6 2 6 6zM12 11c0-4 2-6 6-6 0 4-2 6-6 6z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>
+          Projects, the hobby kind.
+        </h2>
+        <ul class="projects">
+          <li><a href="/how-are-we/" target="_blank" rel="noopener">How are we</a> - World news tone aggregator. Just to get a sense of how we are doing, without going into the mire that is news.</li>
+          <li><span class="name">Myth Trees</span> - Growing repo of mythologies with programmatically generated portraits.</li>
+          <li><span class="name">AutoEtymon</span> - AI harness demo that adds words and their origins weekly with minimal intervention. For hiring managers really, not for logophiles.</li>
+          <li><span class="name">Alfred</span> - Reusable AI agent harness, starting with movies, with results in near-instant time. LLM use optional.</li>
+        </ul>
+      </section>
+
+      <section id="projects-work" class="projects-work" data-tint="work">
+        <h2>
+          <svg class="motif" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          Projects, the professional kind.
+        </h2>
+        <p>Fullstack workflow automation softwares &amp; integrations along with data pipelines, analytics, and dashboarding. In healthcare and sales domains so far. <a href="#contact">Reach out</a> to know more!</p>
+      </section>
+
+      <section id="principles" data-tint="sun">
+        <h2>
+          <svg class="motif" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Guiding principles
+        </h2>
+        <ul class="principles" aria-live="polite">
+          <li>Sun is life.</li>
+          <li>We are the traffic.</li>
+          <li>It is not AGI yet.</li>
+          <li>There is no spoon.</li>
+          <li>There is no war in Ba Sing Se.</li>
+        </ul>
+        <button class="next-principle" type="button" aria-label="Next principle" hidden><span class="count"></span> &rarr;</button>
+      </section>
+
+      <section id="contact" data-tint="base">
+        <h2>Contact</h2>
+        <ul class="boxes">
+          <li><a href="mailto:contact@sanchitkatdare.com">Opportunities</a></li>
+          <li><a href="mailto:hi@sanchitkatdare.com">General</a></li>
+          <li><a href="https://linkedin.com/in/sanchitkatdare" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/sanchitkatdare" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://innertempest.wordpress.com" target="_blank" rel="noopener">Blog</a></li>
+          <li><a href="https://500px.com/p/sanchitk" target="_blank" rel="noopener">500px</a></li>
+        </ul>
       </section>
     </main>
 
     <script src="/js/flip.js" defer></script>
+    <script src="/js/theme.js" defer></script>
+    <script src="/js/principles.js" defer></script>
 
     <footer>
-      <span>&copy; 2026 Sanchit Katdare</span>
+      <span>&copy; 2026 Sanchit Katdare &bull; USA</span>
     </footer>
   </div>
 </body>

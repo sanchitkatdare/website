@@ -16,7 +16,7 @@ report() {
 }
 
 # 1. Cloudflare publishes the repo root. Every file not in .assetsignore must be a site file.
-allowed='^(index\.html|robots\.txt|_headers|_redirects|css/[^/]+\.css|js/[^/]+\.js|(img|fonts)/.+)$'
+allowed='^(index\.html|robots\.txt|_headers|_redirects|css/[^/]+\.css|js/[^/]+\.js|(img|fonts|assets)/.+)$'
 published=$(comm -23 <(git ls-files | sort) <(git ls-files -ci --exclude-from=.assetsignore | sort))
 unexpected=$(printf '%s\n' "$published" | grep -Ev "$allowed" || true)
 if [ -n "$unexpected" ]; then
