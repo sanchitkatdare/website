@@ -576,6 +576,10 @@ h2:has(+ .section-sub) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .mottos.one li {
     animation: none;
   }
