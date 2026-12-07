@@ -5,7 +5,9 @@
   const input = box.querySelector('.exp-query');
   const results = box.querySelector('.exp-results');
   const entries = data.entries || [];
-  const aliases = data.aliases || {};
+  // Alias keys in lowercase, like the query ("JS" in the data still matches "js").
+  const aliases = {};
+  Object.keys(data.aliases || {}).forEach(function (k) { aliases[k.trim().toLowerCase()] = data.aliases[k]; });
 
   // Edit distance where swapping two neighbouring letters counts as one change ("pyhton").
   function distance(a, b) {
@@ -26,6 +28,7 @@
 
   // 3 = exact tag, 2 = tag (or a word in it) starts with the query, 1 = small typo, 0 = no match.
   function score(tag, query) {
+    tag = tag.trim().toLowerCase(); // compare in lowercase; results still show the tag as written ("AWS")
     if (tag === query) return 3;
     if (tag.startsWith(query) || tag.split(' ').some(function (w) { return w.startsWith(query); })) return 2;
     const allowed = query.length >= 8 ? 2 : query.length >= 4 ? 1 : 0;
@@ -72,7 +75,7 @@
     let query = input.value.trim().toLowerCase();
     if (!query) return showHint();
     // Own keys only, so "constructor" or "__proto__" are searched as plain text.
-    if (Object.prototype.hasOwnProperty.call(aliases, query)) query = aliases[query];
+    if (Object.prototype.hasOwnProperty.call(aliases, query)) query = aliases[query].trim().toLowerCase();
 
     // Best match first; ties go to the entry with more matching tags. Show the top 2.
     const matches = entries
