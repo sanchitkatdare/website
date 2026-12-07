@@ -603,4 +603,5 @@ footer {
   padding-top: var(--space-md);
   font-size: 0.8rem;
   color: var(--fg-muted);
+  text-align: center;
 }
