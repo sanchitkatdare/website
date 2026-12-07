@@ -136,15 +136,19 @@ body {
   gap: var(--space-md);
 }
 
+/* Light badge behind the black logo; translucent so the section tint shows through. */
 .logo {
   flex: none;
   display: block;
   line-height: 0;
+  padding: 3px;
+  border-radius: 50%;
+  background: rgb(245 242 236 / 0.75);
 }
 
 .logo img {
-  width: 2rem;
-  height: 2rem;
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .site-header nav {
@@ -403,20 +407,61 @@ h2:has(+ .section-sub) {
   gap: var(--space-lg);
 }
 
+/* Icon and heading on one line; the text below starts at the icon's left edge. */
+.cards li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-sm);
+  align-content: start;
+  align-items: center;
+  /* Padding for the glow, cancelled by the negative margin so the text does not move. */
+  padding: var(--space-sm);
+  margin: calc(-1 * var(--space-sm) - 1px);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cards li:hover,
+.cards li:focus-visible {
+  outline: none;
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
 .cards .glyph {
-  display: block;
   width: 2rem;
   height: 2rem;
-  margin-bottom: var(--space-sm);
   color: var(--accent);
 }
 
 .cards h3 {
-  margin-bottom: var(--space-xs);
+  margin-bottom: 0;
+}
+
+/* Icon frames: interests.js shows each in turn, then returns to the first. */
+.cards .frame {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cards .frame.on {
+  opacity: 1;
+}
+
+/* Origins: the spiral draws itself out from the centre. */
+.cards .draw path {
+  stroke-dasharray: 1;
+  animation: draw 1.4s ease-out;
+}
+
+@keyframes draw {
+  from { stroke-dasharray: 0 1; }
 }
 
 .cards p {
-  margin-bottom: 0;
+  grid-column: 1 / -1;
+  margin: var(--space-xs) 0 0;
   font-size: 0.95rem;
 }
 
