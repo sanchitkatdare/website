@@ -33,49 +33,60 @@
     return 0;
   }
 
-  function tagList(tags, query) {
+  // Blurb words, so a search finds words that are not tags. Common words are left out.
+  const STOP = new Set(['an', 'and', 'as', 'at', 'be', 'by', 'for', 'from', 'in', 'into', 'is', 'it', 'its', 'me', 'my', 'of', 'on', 'or', 'so', 'that', 'the', 'this', 'to', 'up', 'was', 'we', 'with']);
+  const blurbs = entries.map(function (e) {
+    const text = e.blurb.toLowerCase();
+    const words = text.split(/[^a-z0-9+#]+/).filter(function (w) { return w.length >= 2 && !STOP.has(w); });
+    return { text: text, words: words };
+  });
+
+  // Always below any tag match: 0.6 = a blurb word (or phrase), 0.5 = a blurb word starts with the query. No typos.
+  function blurbScore(b, query) {
+    if (query.length < 2) return 0;
+    if (query.indexOf(' ') >= 0) return b.text.indexOf(query) >= 0 ? 0.6 : 0;
+    if (b.words.indexOf(query) >= 0) return 0.6;
+    return b.words.some(function (w) { return w.startsWith(query); }) ? 0.5 : 0;
+  }
+
+  // Only the tags that matched, so the reader sees why the entry came up.
+  function tagList(tags) {
     const ul = document.createElement('ul');
     ul.className = 'exp-tags';
     tags.forEach(function (tag) {
       const li = document.createElement('li');
       li.textContent = tag;
-      if (query && score(tag, query)) li.className = 'hit';
       ul.appendChild(li);
     });
     return ul;
   }
 
-  // Empty box: the most-used tags as buttons that run a search.
-  function showSuggestions() {
-    const counts = {};
-    entries.forEach(function (e) { e.tags.forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
-    const top = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 12);
-    const ul = document.createElement('ul');
-    ul.className = 'exp-suggest';
-    top.forEach(function (tag) {
-      const li = document.createElement('li');
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = tag;
-      button.addEventListener('click', function () {
-        input.value = tag;
-        search();
-      });
-      li.appendChild(button);
-      ul.appendChild(li);
-    });
-    results.replaceChildren(ul);
+  function showHint() {
+    const p = document.createElement('p');
+    p.className = 'exp-hint';
+    p.textContent = 'My experience with it will appear here.';
+    results.replaceChildren(p);
   }
 
   function search() {
     let query = input.value.trim().toLowerCase();
-    if (!query) return showSuggestions();
-    query = aliases[query] || query;
+    if (!query) return showHint();
+    // Own keys only, so "constructor" or "__proto__" are searched as plain text.
+    if (Object.prototype.hasOwnProperty.call(aliases, query)) query = aliases[query];
 
+    // Best match first; ties go to the entry with more matching tags. Show the top 2.
     const matches = entries
-      .map(function (e) { return { entry: e, best: Math.max.apply(null, e.tags.map(function (t) { return score(t, query); })) }; })
+      .map(function (e, i) {
+        const scores = e.tags.map(function (t) { return score(t, query); });
+        return {
+          entry: e,
+          best: Math.max.apply(null, scores.concat(blurbScore(blurbs[i], query))),
+          hits: e.tags.filter(function (t, k) { return scores[k] > 0; }),
+        };
+      })
       .filter(function (m) { return m.best > 0; })
-      .sort(function (a, b) { return b.best - a.best; });
+      .sort(function (a, b) { return b.best - a.best || b.hits.length - a.hits.length; })
+      .slice(0, 2);
 
     if (!matches.length) {
       const p = document.createElement('p');
@@ -93,12 +104,18 @@
       card.className = 'exp-card';
       const p = document.createElement('p');
       p.textContent = m.entry.blurb;
-      card.append(p, tagList(m.entry.tags, query));
+      card.append(p);
+      if (m.hits.length) card.append(tagList(m.hits));
       return card;
     }));
   }
 
-  input.addEventListener('input', search);
+  // Update after a short pause in typing, so screen readers announce results once, not per key.
+  let timer;
+  input.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(search, 150);
+  });
   box.hidden = false;
-  showSuggestions();
+  showHint();
 })();

@@ -318,8 +318,10 @@ h2:has(+ .section-sub) {
   margin-bottom: var(--space-xs);
 }
 
+/* Dimmer than body text: 80% of the muted colour over the tint (contrast about 5.4:1, WCAG AA). */
 .section-sub {
   margin-bottom: var(--space-lg);
+  color: color-mix(in srgb, var(--fg-muted) 80%, var(--bg));
 }
 
 /* Experience search (js/experience.js) */
@@ -342,31 +344,29 @@ h2:has(+ .section-sub) {
   color: var(--fg-muted);
 }
 
+/* Plain x instead of the browser's shaded clear button. */
+.exp-query::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--fg-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  cursor: pointer;
+}
+
+.exp-query::-webkit-search-cancel-button:hover {
+  background: var(--accent);
+}
+
 .exp-results {
   margin-top: var(--space-md);
 }
 
-.exp-suggest,
-.exp-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-}
-
-.exp-suggest button {
-  padding: var(--space-xs) var(--space-md);
-  font: inherit;
-  font-size: 0.9rem;
-  color: var(--fg-muted);
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.exp-suggest button:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+.exp-hint {
+  margin-bottom: 0;
+  color: color-mix(in srgb, var(--fg-muted) 80%, var(--bg));
 }
 
 .exp-card + .exp-card {
@@ -377,14 +377,14 @@ h2:has(+ .section-sub) {
   margin-bottom: var(--space-sm);
 }
 
+/* Matched tags only, well below the blurb (60% of the muted colour, about 3.7:1). */
 .exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--fg-muted);
-}
-
-.exp-tags .hit {
-  color: var(--accent);
+  color: color-mix(in srgb, var(--fg-muted) 60%, var(--bg));
 }
 
 /* Interests */
