@@ -410,7 +410,8 @@ h2:has(+ .section-sub) {
 }
 
 .cards li:hover,
-.cards li:focus-visible {
+.cards li:focus-visible,
+.cards li.in-band {
   outline: none;
   border-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
