@@ -215,37 +215,28 @@ a:hover {
    Main / sections
    ========================================================= */
 main {
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-sm);
 }
 
 section,
 .intro {
-  padding-block: 2.5rem;
+  padding-block: 2rem;
 }
 
 main > * + section {
   border-top: 1px solid var(--border);
 }
 
+section > :last-child,
 .intro > :last-child {
   margin-bottom: 0;
 }
 
 h2 {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
   margin-bottom: var(--space-lg);
-  font-size: 1.35rem;
+  font-size: 1.6rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-}
-
-.motif {
-  width: 1.5rem;
-  height: 1.5rem;
-  flex: none;
-  color: var(--accent);
 }
 
 h3 {
@@ -316,10 +307,6 @@ h3 {
 .projects .name {
   font-weight: 500;
   letter-spacing: 0.01em;
-}
-
-.projects a {
-  text-decoration: none;
 }
 
 .projects .name {
@@ -414,19 +401,18 @@ h2:has(+ .section-sub) {
   column-gap: var(--space-sm);
   align-content: start;
   align-items: center;
-  /* Padding for the glow, cancelled by the negative margin so the text does not move. */
+  /* Padding for the hover border, cancelled by the negative margin so the text does not move. */
   padding: var(--space-sm);
   margin: calc(-1 * var(--space-sm) - 1px);
   border: 1px solid transparent;
   border-radius: 8px;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.3s ease;
 }
 
 .cards li:hover,
 .cards li:focus-visible {
   outline: none;
   border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 .cards .glyph {
@@ -482,8 +468,7 @@ h2:has(+ .section-sub) {
 
 /* js/mottos.js shows one at a time. Without it, the full list shows. */
 .mottos.one {
-  font-size: 1.75rem;
-  min-height: 5rem;
+  font-size: 1.35rem;
 }
 
 .mottos.one li {
@@ -526,32 +511,26 @@ h2:has(+ .section-sub) {
   text-align: center;
 }
 
-#contact h2 {
-  justify-content: center;
-}
-
-.boxes {
+/* One line of text links, separated by dots. */
+.contact-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-sm);
+  row-gap: var(--space-xs);
 }
 
-.boxes a {
-  display: block;
-  padding: var(--space-sm) var(--space-md);
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--fg);
-  text-decoration: none;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  transition: border-color 0.2s ease, color 0.2s ease;
+.contact-links a {
+  color: var(--fg-muted);
 }
 
-.boxes a:hover {
+.contact-links a:hover {
   color: var(--accent);
-  border-color: var(--accent);
+}
+
+.contact-links li + li::before {
+  content: "\2022";
+  margin-inline: var(--space-sm);
+  color: var(--fg-muted);
 }
 
 /* =========================================================
