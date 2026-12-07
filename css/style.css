@@ -331,6 +331,71 @@ h2:has(+ .section-sub) {
   margin-bottom: var(--space-lg);
 }
 
+/* Experience search (js/experience.js) */
+.exp-query {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  font: inherit;
+  color: var(--fg);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.exp-query:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.exp-query::placeholder {
+  color: var(--fg-muted);
+}
+
+.exp-results {
+  margin-top: var(--space-md);
+}
+
+.exp-suggest,
+.exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.exp-suggest button {
+  padding: var(--space-xs) var(--space-md);
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.exp-suggest button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.exp-card + .exp-card {
+  margin-top: var(--space-lg);
+}
+
+.exp-card p {
+  margin-bottom: var(--space-sm);
+}
+
+.exp-tags {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+}
+
+.exp-tags .hit {
+  color: var(--accent);
+}
+
 /* Interests */
 .cards {
   display: grid;
