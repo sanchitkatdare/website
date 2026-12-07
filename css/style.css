@@ -84,6 +84,17 @@ body {
   margin-inline: auto;
 }
 
+/* Wide screens: scale the whole page up, so lines stay about 85 characters. */
+@media (min-width: 1200px) {
+  :root {
+    --max-width: 800px;
+  }
+
+  html {
+    font-size: 112.5%;
+  }
+}
+
 /* =========================================================
    Sun - a large translucent stencil, fixed in the top-right corner
    ========================================================= */
