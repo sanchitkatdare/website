@@ -66,6 +66,15 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Headings break into even lines; paragraphs avoid a single word on the last line. */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
 body {
   background-color: var(--bg);
   color: var(--fg);
@@ -99,7 +108,7 @@ body {
    Sun - a large translucent stencil, fixed in the top-right corner
    ========================================================= */
 .sun {
-  --sun-size: clamp(380px, 72vw, 900px);
+  --sun-size: max(380px, min(72vw, 100vh));
   position: fixed;
   top: calc(-0.38 * var(--sun-size));
   right: calc(-0.38 * var(--sun-size));
@@ -514,8 +523,10 @@ h2:has(+ .section-sub) {
 }
 
 .next-motto .count {
+  margin-left: var(--space-sm);
   font-family: var(--font-mono);
   font-size: 0.8rem;
+  color: var(--fg-muted);
 }
 
 /* Contact */
@@ -523,12 +534,12 @@ h2:has(+ .section-sub) {
   text-align: center;
 }
 
-/* One line of text links, separated by dots. */
+/* One line of text links, separated by space only. */
 .contact-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  row-gap: var(--space-xs);
+  gap: var(--space-xs) var(--space-lg);
 }
 
 .contact-links a {
@@ -537,12 +548,6 @@ h2:has(+ .section-sub) {
 
 .contact-links a:hover {
   color: var(--accent);
-}
-
-.contact-links li + li::before {
-  content: "\2022";
-  margin-inline: var(--space-sm);
-  color: var(--fg-muted);
 }
 
 /* =========================================================
