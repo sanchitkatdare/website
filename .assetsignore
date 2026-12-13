@@ -9,6 +9,7 @@
 .idea
 README.md
 CLAUDE.md
+DESIGN.md
 PLANNING.md
 plans/
 wrangler.jsonc
